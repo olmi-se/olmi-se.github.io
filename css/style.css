@@ -32,3 +32,27 @@
 .post-area a:hover {
   color: #0D0017;
 }
+
+#products {
+  padding: 90px 0 0;
+  text-align: center;
+}
+
+#products h2 {
+  padding-bottom: 20px;
+  line-height: 33px;
+  margin: 0;
+}
+
+#products h3 a {
+  color: #09546b;
+  /* airspace.css removes underlines from every link with !important */
+  text-decoration: underline !important;
+}
+
+#products p {
+  max-width: 640px;
+  margin: 10px auto 0;
+  color: #666;
+  font-size: 16px;
+}
