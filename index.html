@@ -7,8 +7,8 @@ permalink: /
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olmi Bytes – systemutveckling och projektledning i Kalmar</title>
-<meta name="description" content="Olmi Bytes är ett konsultbolag i Kalmar. Vi utvecklar system, leder IT-projekt och gör förstudier åt företag och myndigheter.">
+<title>Olmi Bytes – systemutveckling och projektledning i Kalmar och Stockholm</title>
+<meta name="description" content="Olmi Bytes är ett konsultbolag i Kalmar och Stockholm. Vi utvecklar system, leder IT-projekt och gör förstudier åt företag och myndigheter.">
 <script>
   // Hide the hero until Motion animates it in. If Motion never loads, show it anyway after 3 s.
   if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
@@ -20,8 +20,8 @@ permalink: /
 <link rel="icon" href="/favicon.ico">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://olmibytes.se/">
-<meta property="og:title" content="Olmi Bytes – systemutveckling och projektledning i Kalmar">
-<meta property="og:description" content="Olmi Bytes är ett konsultbolag i Kalmar. Vi utvecklar system, leder IT-projekt och gör förstudier åt företag och myndigheter.">
+<meta property="og:title" content="Olmi Bytes – systemutveckling och projektledning i Kalmar och Stockholm">
+<meta property="og:description" content="Olmi Bytes är ett konsultbolag i Kalmar och Stockholm. Vi utvecklar system, leder IT-projekt och gör förstudier åt företag och myndigheter.">
 <meta property="og:locale" content="sv_SE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,6 +91,33 @@ permalink: /
     letter-spacing: -0.025em;
   }
   .hero h1 .soft { color: var(--teal-700); }
+
+  /* City line: plain text by default; a split-flap board when motion is allowed */
+  .city-line { display: block; margin-top: 0.06em; }
+  .cities-static { color: var(--teal-700); }
+  #headline:not(.has-board) .board { display: none; }
+  #headline.has-board .cities-static {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .board { display: inline-block; white-space: nowrap; letter-spacing: 0; vertical-align: bottom; }
+  .flap {
+    display: inline-block; position: relative; height: 1.14em; vertical-align: bottom;
+    perspective: 300px; text-align: center; color: var(--bg);
+    width: var(--tile, 0.9em); margin-right: var(--gap, 0.06em);
+  }
+  .flap > .flap-half {
+    position: absolute; inset: 0; display: block;
+    font: inherit; line-height: 1.14em; letter-spacing: 0; color: inherit;
+    backface-visibility: hidden; background: var(--ink); border-radius: 0.1em;
+  }
+  .flap > .flap-top { clip-path: inset(0 0 50% 0); }
+  .flap > .flap-bottom { clip-path: inset(50% 0 0 0); }
+  .flap::after {
+    content: ""; position: absolute; left: 0; right: 0;
+    height: max(1px, 0.03em); top: calc(50% - max(1px, 0.03em) / 2);
+    background: var(--bg); z-index: 5;
+  }
   .hero p.lead { margin: 0 0 36px; font-size: 20px; color: var(--ink-muted); max-width: 34em; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
@@ -249,9 +276,10 @@ permalink: /
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>
-          <span lang="sv">Systemutveckling och projektledning <span class="soft">från Kalmar.</span></span>
-          <span lang="en">Software development and project management <span class="soft">from Kalmar.</span></span>
+        <h1 id="headline">
+          <span lang="sv">Systemutveckling och projektledning <span class="soft">från</span></span>
+          <span lang="en">Software development and project management <span class="soft">from</span></span>
+          <span class="city-line"><span class="cities-static"><span lang="sv">Kalmar och Stockholm.</span><span lang="en">Kalmar and Stockholm.</span></span><span class="board" id="city-board" aria-hidden="true"></span></span>
         </h1>
         <p class="lead">
           <span lang="sv">Med 20 års erfarenhet hjälper vi företag och myndigheter att få sina IT-projekt i mål – från första kravet till system i drift. Och vi bygger egna produkter.</span>
@@ -356,8 +384,8 @@ permalink: /
       <div>
         <h2><span lang="sv">Egna produkter</span><span lang="en">Our products</span></h2>
         <p class="intro">
-          <span lang="sv">Det vi lär oss i uppdragen använder vi när vi bygger våra egna.</span>
-          <span lang="en">What we learn on client work goes into products of our own.</span>
+          <span lang="sv">Vid sidan av kunduppdragen bygger vi egna produkter.</span>
+          <span lang="en">Alongside client work, we build products of our own.</span>
         </p>
       </div>
       <article class="product">
@@ -366,8 +394,8 @@ permalink: /
           <h3>Föräldradagar</h3>
           <p class="kicker"><span lang="sv">Planera föräldraledigheten</span><span lang="en">Plan your parental leave</span></p>
           <p>
-            <span lang="sv">En gratis planerare för föräldraledighet. Föräldrar lägger in sina dagar i en gemensam kalender, ser hur många dagar och hur mycket pengar som finns kvar, och får hjälp att följa Försäkringskassans regler för dubbeldagar, reserverade dagar och SGI-taket.</span>
-            <span lang="en">A free Swedish planner for parental leave. Parents put their days in a shared calendar, see how many days and how much money they have left, and get help following Försäkringskassan's rules for dubbeldagar, reserved days and the SGI ceiling.</span>
+            <span lang="sv">En planerare för föräldraledighet. Föräldrar lägger in sina dagar i en gemensam kalender, ser hur många dagar och hur mycket pengar som finns kvar, och får hjälp att följa Försäkringskassans regler för dubbeldagar, reserverade dagar och SGI-taket. Gratis att komma igång, med ett Family-abonnemang för fler funktioner.</span>
+            <span lang="en">A Swedish planner for parental leave. Parents put their days in a shared calendar, see how many days and how much money they have left, and get help following Försäkringskassan's rules for dubbeldagar, reserved days and the SGI ceiling. Free to get started, with a Family plan for more features.</span>
           </p>
           <a class="link" href="https://www.foraldradagar.se/">foraldradagar.se <span aria-hidden="true">→</span></a>
         </div>
@@ -387,7 +415,7 @@ permalink: /
       <ul class="contact-lines">
         <li><span class="label"><span lang="sv">E-post</span><span lang="en">Email</span></span><a href="mailto:hello@olmibytes.se">hello@olmibytes.se</a></li>
         <li><span class="label"><span lang="sv">Telefon</span><span lang="en">Phone</span></span><a href="tel:+46769151065"><span lang="sv">076-915 10 65</span><span lang="en">+46 76 915 10 65</span></a></li>
-        <li><span class="label"><span lang="sv">Ort</span><span lang="en">Based in</span></span><span class="value"><span lang="sv">Kalmar, Sverige</span><span lang="en">Kalmar, Sweden</span></span></li>
+        <li><span class="label"><span lang="sv">Finns i</span><span lang="en">Based in</span></span><span class="value"><span lang="sv">Kalmar och Stockholm</span><span lang="en">Kalmar and Stockholm</span></span></li>
       </ul>
     </div>
   </section>
@@ -432,8 +460,8 @@ permalink: /
 
   // Language toggle
   var titles = {
-    sv: "Olmi Bytes – systemutveckling och projektledning i Kalmar",
-    en: "Olmi Bytes – software development and project management in Kalmar"
+    sv: "Olmi Bytes – systemutveckling och projektledning i Kalmar och Stockholm",
+    en: "Olmi Bytes – software development and project management in Kalmar and Stockholm"
   };
   function setLang(lang) {
     document.documentElement.lang = lang;
@@ -451,6 +479,124 @@ permalink: /
     if (saved === "en" || saved === "sv") setLang(saved);
     else if (new URLSearchParams(location.search).get("lang") === "en") setLang("en");
   } catch (e) {}
+</script>
+<script>
+  // Station board: the city line flips between Kalmar and Stockholm.
+  // Like a real board, every tile has the same fixed width.
+  (function () {
+    var headline = document.getElementById("headline");
+    var el = document.getElementById("city-board");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!headline || !el || reduce || !el.animate || !window.Promise) return;
+
+    var CITIES = ["Kalmar.", "Stockholm."];
+    var SEQ = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ.abcdefghijklmnopqrstuvwxyzåäö";
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var glyphWidth = function (ch) {
+      var m = document.createElement("span");
+      m.style.cssText = "position:absolute;visibility:hidden;white-space:pre;letter-spacing:0";
+      m.textContent = ch; el.appendChild(m);
+      var w = m.getBoundingClientRect().width; m.remove(); return w;
+    };
+
+    var tile = 0, gap = 0, chars = SEQ;
+    // Tile width = widest letter in the city names + padding. Intermediate characters are
+    // limited to ones that fit. On narrow screens the whole board scales down to fit the line.
+    var measure = function () {
+      el.style.fontSize = "";
+      var natural = function () {
+        var em = parseFloat(getComputedStyle(el).fontSize);
+        var widest = Math.max.apply(null, CITIES.join("").split("").map(glyphWidth));
+        return { em: em, widest: widest, tile: widest + em * 0.2, gap: em * 0.06 };
+      };
+      var m = natural();
+      var longest = Math.max.apply(null, CITIES.map(function (c) { return c.length; }));
+      var need = longest * (m.tile + m.gap);
+      var avail = headline.clientWidth;
+      if (need > avail) { el.style.fontSize = (Math.floor(avail / need * 1000) / 10) + "%"; m = natural(); }
+      tile = m.tile; gap = m.gap;
+      chars = SEQ.split("").filter(function (ch) { return glyphWidth(ch) <= m.widest; }).join("");
+      el.style.setProperty("--tile", tile + "px");
+      el.style.setProperty("--gap", gap + "px");
+    };
+
+    var makeCell = function (ch) {
+      var cell = document.createElement("span"); cell.className = "flap";
+      cell.innerHTML = '<span class="flap-half flap-top"></span><span class="flap-half flap-bottom"></span>' +
+                       '<span class="flap-half flap-top"></span><span class="flap-half flap-bottom"></span>';
+      var h = cell.children;
+      h[0].textContent = h[1].textContent = ch;
+      h[2].style.visibility = h[3].style.visibility = "hidden";
+      cell.cur = ch; el.appendChild(cell); return cell;
+    };
+    // One flap: the current top half folds down, the next bottom half folds into place.
+    var flip = function (cell, next, ms) {
+      var h = cell.children, staticTop = h[0], staticBottom = h[1], flapTop = h[2], flapBottom = h[3];
+      flapTop.textContent = cell.cur; flapBottom.textContent = next;
+      staticTop.textContent = next; staticBottom.textContent = cell.cur;
+      flapTop.style.visibility = flapBottom.style.visibility = "visible";
+      return flapTop.animate([{ transform: "rotateX(0)" }, { transform: "rotateX(-90deg)" }],
+          { duration: ms / 2, easing: "ease-in", fill: "forwards" }).finished
+        .then(function () {
+          flapTop.style.visibility = "hidden";
+          return flapBottom.animate([{ transform: "rotateX(90deg)" }, { transform: "rotateX(0)" }],
+            { duration: ms / 2, easing: "ease-out", fill: "forwards" }).finished;
+        })
+        .then(function () {
+          staticBottom.textContent = next; flapBottom.style.visibility = "hidden";
+          flapTop.getAnimations().forEach(function (a) { a.cancel(); });
+          flapBottom.getAnimations().forEach(function (a) { a.cancel(); });
+          cell.cur = next;
+        });
+    };
+    // A few intermediate characters per tile; tiles further right flip a little longer.
+    var path = function (from, to, k) {
+      var n = 2 + Math.floor(k / 2), out = [], i = Math.max(0, chars.indexOf(from || "a"));
+      for (var s = 0; s < n; s++) { i = (i + 1 + ((s * 7 + k * 3) % 5)) % chars.length; out.push(chars[i]); }
+      out.push(to); return out;
+    };
+
+    var cells = [];
+    var switchTo = async function (to) {
+      // Extra tiles slide in at full size: the tile itself never changes width.
+      while (cells.length < to.length) {
+        var c = makeCell(""); cells.push(c);
+        c.animate([{ marginRight: "calc(-1 * var(--tile))", opacity: 0 }, { marginRight: "var(--gap)", opacity: 1 }],
+          { duration: 200, easing: "ease-out" });
+      }
+      await wait(200);
+      await Promise.all(cells.map(async function (cell, k) {
+        var plan = path(cell.cur, to[k] || "", k);
+        for (var j = 0; j < plan.length; j++) await flip(cell, plan[j], 80);
+      }));
+      var keep = [];
+      await Promise.all(cells.map(async function (cell, k) {
+        if (k < to.length) { keep.push(cell); return; }
+        await cell.animate([{ marginRight: "var(--gap)", opacity: 1 }, { marginRight: "calc(-1 * var(--tile))", opacity: 0 }],
+          { duration: 200, easing: "ease-in", fill: "forwards" }).finished;
+        cell.remove();
+      }));
+      cells = keep;
+    };
+
+    var start = function () {
+      headline.classList.add("has-board");
+      measure();
+      cells = CITIES[0].split("").map(makeCell);
+      var resizeTimer;
+      window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(measure, 100); });
+      var i = 0;
+      (async function run() {
+        for (;;) {
+          await wait(3200);
+          if (document.hidden) continue; // pause while the tab is in the background
+          i = 1 - i; await switchTo(CITIES[i]);
+        }
+      })();
+    };
+    // Measure with the real web font, not the fallback.
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+  })();
 </script>
 <script type="module">
   import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm";
