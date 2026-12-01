@@ -39,20 +39,71 @@
 }
 
 #products h2 {
-  padding-bottom: 20px;
+  padding-bottom: 30px;
   line-height: 33px;
   margin: 0;
 }
 
-#products h3 a {
+#products .product-card {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+#products .product-card__icon {
+  flex-shrink: 0;
+  border-radius: 16px;
+}
+
+#products .product-card h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+#products .product-card h3 a {
+  color: #333;
+  text-decoration: none !important;
+}
+
+#products .product-card h3 a:hover {
   color: #09546b;
-  /* airspace.css removes underlines from every link with !important */
   text-decoration: underline !important;
 }
 
-#products p {
-  max-width: 640px;
-  margin: 10px auto 0;
+#products .product-card p {
+  margin: 0;
   color: #666;
   font-size: 16px;
+}
+
+#products .product-card__cta {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 24px;
+  border-radius: 25px;
+  background-color: #09546b;
+  color: #fff;
+  font-weight: 600;
+}
+
+#products .product-card__cta:hover {
+  background-color: #063d4e;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  #products .product-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
 }
