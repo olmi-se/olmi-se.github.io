@@ -40,6 +40,10 @@ permalink: /
     --ink-muted: #545a61;
     --rule: #dcdcd7;
 
+    /* Station board (city line) */
+    --flap-fg: #ffb000;
+    --flap-split: #a9aaa5;
+
     --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
     --wrap: 1140px;
     --gutter: 24px;
@@ -103,7 +107,7 @@ permalink: /
   .board { display: inline-block; white-space: nowrap; letter-spacing: 0; vertical-align: bottom; }
   .flap {
     display: inline-block; position: relative; height: 1.14em; vertical-align: bottom;
-    perspective: 300px; text-align: center; color: var(--bg);
+    perspective: 300px; text-align: center; color: var(--flap-fg);
     width: var(--tile, 0.9em); margin-right: var(--gap, 0.06em);
   }
   .flap > .flap-half {
@@ -116,7 +120,7 @@ permalink: /
   .flap::after {
     content: ""; position: absolute; left: 0; right: 0;
     height: max(1px, 0.03em); top: calc(50% - max(1px, 0.03em) / 2);
-    background: var(--bg); z-index: 5;
+    background: var(--flap-split); z-index: 5;
   }
   .hero p.lead { margin: 0 0 36px; font-size: 20px; color: var(--ink-muted); max-width: 34em; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
