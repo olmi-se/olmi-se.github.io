@@ -188,6 +188,7 @@ permalink: /
   }
 
   /* Product */
+  .products { display: grid; gap: 24px; align-content: start; }
   .product {
     display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 28px; align-items: start;
     background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 36px;
@@ -392,6 +393,7 @@ permalink: /
           <span lang="en">Alongside client work, we build our own products with AI agents. Föräldradagar went from idea to launch in about two months.</span>
         </p>
       </div>
+      <div class="products">
       <article class="product">
         <img src="/img/products/foraldradagar.png" alt="" width="180" height="180">
         <div>
@@ -404,6 +406,19 @@ permalink: /
           <a class="link" href="https://www.foraldradagar.se/">foraldradagar.se <span aria-hidden="true">→</span></a>
         </div>
       </article>
+      <article class="product">
+        <img src="/img/products/frost-fair.png" alt="" width="180" height="180">
+        <div>
+          <h3>Frost Fair</h3>
+          <p class="kicker"><span lang="sv">Bygg en vintermarknad på tunn is</span><span lang="en">Build a winter fair on thin ice</span></p>
+          <p>
+            <span lang="sv">Ett datorspel om en vintermarknad på en frusen flod. Spelaren bygger stånd och åkattraktioner, tänder eldar som lockar gäster och betalar av sin skuld på tre vintrar. Men eldarna och folkmassan smälter isen under marknaden. Spelet är under utveckling och kommer till Steam för PC och Mac.</span>
+            <span lang="en">A computer game about a winter fair on a frozen river. Players build stalls and rides, light fires that draw guests, and pay off their debt over three winters. But the fires and the crowds melt the ice beneath the fair. The game is in development and is coming to Steam for PC and Mac.</span>
+          </p>
+          <a class="link" href="https://frostfair.olmibytes.se/">frostfair.olmibytes.se <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      </div>
     </div>
   </section>
 
